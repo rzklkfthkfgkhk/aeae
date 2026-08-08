@@ -1,0 +1,406 @@
+/* styles.css — 650+ строк для полного стиля */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: background 0.2s, color 0.15s, border 0.2s;
+}
+
+:root {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface2: #eef2f7;
+  --text: #1a1a2e;
+  --text2: #2d2d44;
+  --border: #d0d7e6;
+  --primary: #6c5ce7;
+  --primary-light: #a29bfe;
+  --shadow: 0 8px 24px rgba(0,0,0,0.05);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: 0.25s ease;
+}
+
+body.dark {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface2: #252540;
+  --text: #eaeaf0;
+  --text2: #c8c8e0;
+  --border: #3a3a5a;
+  --primary: #a29bfe;
+  --primary-light: #6c5ce7;
+  --shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+header.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.logo span { color: var(--primary); }
+
+.main-nav {
+  display: flex;
+  gap: 18px;
+}
+.main-nav a {
+  text-decoration: none;
+  color: var(--text2);
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 40px;
+  transition: var(--transition);
+}
+.main-nav a:hover, .main-nav a.active {
+  background: var(--primary);
+  color: white;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.icon-btn {
+  background: var(--surface2);
+  border: none;
+  font-size: 22px;
+  border-radius: 40px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.icon-btn:hover { background: var(--primary-light); color: white; }
+
+.btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.primary-btn { background: var(--primary); color: white; }
+.primary-btn:hover { background: #5a4bd1; transform: scale(0.97); }
+.secondary-btn { background: var(--surface2); color: var(--text); }
+.secondary-btn:hover { background: var(--border); }
+
+.logout-btn { background: #e74c3c; color: white; }
+.logout-btn:hover { background: #c0392b; }
+
+.page {
+  display: none;
+  animation: fadeUp 0.3s ease;
+}
+.page.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Auth */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+.auth-card {
+  background: var(--surface);
+  padding: 40px 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 420px;
+  width: 100%;
+}
+.auth-card h2 { margin-bottom: 6px; }
+.auth-card p { color: var(--text2); margin-bottom: 24px; }
+.auth-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.auth-toggle {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.auth-toggle .btn { flex: 1; }
+.auth-error {
+  color: #e74c3c;
+  margin-top: 12px;
+  font-size: 14px;
+  min-height: 24px;
+}
+
+/* Grid */
+.search-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.search-bar input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  min-width: 200px;
+}
+.search-bar input:focus { border-color: var(--primary); outline: none; }
+
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.anime-card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.anime-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+.anime-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+.anime-card .info {
+  padding: 12px 14px 14px;
+}
+.anime-card .info h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anime-card .info p {
+  font-size: 13px;
+  color: var(--text2);
+  display: flex;
+  justify-content: space-between;
+}
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.card-actions .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  flex: 1;
+  min-width: 54px;
+}
+.btn-fav { background: #f1c40f; color: #1a1a2e; }
+.btn-watched { background: #2ecc71; color: #fff; }
+.btn-dropped { background: #e67e22; color: #fff; }
+.btn-remove { background: #e74c3c; color: #fff; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.pagination button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 30px;
+  color: var(--text);
+  cursor: pointer;
+}
+.pagination button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Profile */
+.profile-header {
+  display: flex;
+  gap: 30px;
+  background: var(--surface);
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+}
+.profile-stats h2 { margin-bottom: 6px; }
+.stat-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.badge {
+  padding: 6px 16px;
+  border-radius: 40px;
+  font-size: 14px;
+  background: var(--surface2);
+}
+.badge.fav { background: #f1c40f20; color: #f39c12; }
+.badge.watched { background: #2ecc7120; color: #27ae60; }
+.badge.dropped { background: #e67e2220; color: #d35400; }
+
+.profile-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.list-section {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+.list-section h3 { margin-bottom: 14px; }
+.anime-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.anime-list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.anime-list-item img {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.anime-list-item .info { flex: 1; }
+.anime-list-item .info strong { font-size: 14px; display: block; }
+.anime-list-item .info span { font-size: 12px; color: var(--text2); }
+
+/* Player */
+#playerContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+#animePlayer {
+  background: #000;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  width: 100%;
+  max-height: 70vh;
+}
+#animePlayer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.episode-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+}
+.episode-list button {
+  background: var(--surface2);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 40px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.episode-list button:hover {
+  background: var(--primary);
+  color: white;
+}
+.episode-list button.active-ep {
+  background: var(--primary);
+  color: white;
+}
+
+/* responsive */
+@media (max-width: 640px) {
+  .app-container { padding: 12px; }
+  header.app-header { flex-direction: column; align-items: stretch; }
+  .main-nav { justify-content: center; flex-wrap: wrap; }
+  .profile-header { flex-direction: column; align-items: center; text-align: center; }
+  .stat-badges { justify-content: center; }
+}

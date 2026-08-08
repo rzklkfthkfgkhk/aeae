@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniList · 3 в 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <header class="app-header">
+      <div class="logo">Ani<span>List</span></div>
+      <nav class="main-nav">
+        <a href="#" data-page="home">🏠 Главная</a>
+        <a href="#" data-page="profile">👤 Профиль</a>
+        <a href="#" data-page="favorites">⭐ Избранное</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn">🌙</button>
+        <button id="logoutBtn" class="btn logout-btn" style="display:none;">Выйти</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- СТРАНИЦА ВХОДА / РЕГИСТРАЦИИ -->
+      <section id="authPage" class="page active">
+        <div class="auth-container">
+          <div class="auth-card">
+            <h2>Добро пожаловать</h2>
+            <p>Войдите или создайте аккаунт</p>
+            <form id="authForm" class="auth-form">
+              <input type="text" id="authUsername" placeholder="Имя пользователя" required>
+              <input type="password" id="authPassword" placeholder="Пароль" required>
+              <div class="auth-toggle">
+                <button type="submit" id="authSubmitBtn" class="btn primary-btn">Войти</button>
+                <button type="button" id="authSwitchBtn" class="btn secondary-btn">Регистрация</button>
+              </div>
+              <div id="authError" class="auth-error"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ГЛАВНАЯ (список аниме) -->
+      <section id="homePage" class="page">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Поиск аниме..." />
+          <button id="searchBtn" class="btn primary-btn">Искать</button>
+        </div>
+        <div id="animeGrid" class="anime-grid"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+
+      <!-- ПРОФИЛЬ + СПИСКИ -->
+      <section id="profilePage" class="page">
+        <div class="profile-header">
+          <div class="avatar-section">
+            <img id="profileAvatar" src="https://ui-avatars.com/api/?name=User&background=2d2d2d&color=fff&size=80" alt="avatar" class="avatar">
+            <input type="file" id="avatarUpload" accept="image/*" style="display:none">
+            <button id="changeAvatarBtn" class="btn secondary-btn">Сменить аватар</button>
+          </div>
+          <div class="profile-stats">
+            <h2 id="profileUsername">User</h2>
+            <div class="stat-badges">
+              <span class="badge fav">⭐ Избранное: <span id="favCount">0</span></span>
+              <span class="badge watched">👁️ Просмотрено: <span id="watchedCount">0</span></span>
+              <span class="badge dropped">❌ Брошено: <span id="droppedCount">0</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-lists">
+          <div class="list-section">
+            <h3>⭐ Избранное</h3>
+            <div id="favoritesList" class="anime-list"></div>
+          </div>
+          <div class="list-section">
+            <h3>👁️ Просмотренные</h3>
+            <div id="watchedList" class="anime-list"></div>
+          </div>
+          <div class="list-section">
+            <h3>❌ Брошенные</h3>
+            <div id="droppedList" class="anime-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СТРАНИЦА ПЛЕЕРА -->
+      <section id="playerPage" class="page">
+        <button id="closePlayerBtn" class="btn secondary-btn">← Назад</button>
+        <div id="playerContainer">
+          <div id="animePlayer"></div>
+          <div id="episodeList" class="episode-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
